@@ -1,0 +1,112 @@
+### Примеры запросов для IntelliJ IDEA (HTTP Client) или VS Code (REST Client).
+### Демо-пользователи: admin/admin123, reception/reception123, maid/maid123
+### Даты заезда и выезда должны быть в будущем — при необходимости поменяйте их здесь:
+@checkIn = 2027-10-10
+@checkOut = 2027-10-17
+
+### Список номеров (без авторизации)
+GET http://localhost:8081/api/rooms
+
+### Свободные номера на даты
+GET http://localhost:8081/api/rooms/available?checkIn={{checkIn}}&checkOut={{checkOut}}&guests=2
+
+### Вход (создаёт сессию, cookie JSESSIONID сохранится автоматически)
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{ "username": "reception", "password": "reception123" }
+
+### Кто я
+GET http://localhost:8081/api/auth/me
+
+### Гости
+GET http://localhost:8081/api/guests
+
+### Новый гость
+POST http://localhost:8081/api/guests
+Content-Type: application/json
+
+{
+  "firstName": "Ольга",
+  "lastName": "Новикова",
+  "phone": "+7 911 222-33-44",
+  "email": "olga@example.com",
+  "passportNumber": "4015 777888",
+  "birthDate": "1990-05-17"
+}
+
+### Расчёт стоимости с детализацией скидок
+GET http://localhost:8081/api/bookings/quote?roomId=1&guestId=1&checkIn={{checkIn}}&checkOut={{checkOut}}
+
+### Создать бронирование
+POST http://localhost:8081/api/bookings
+Content-Type: application/json
+
+{
+  "guestId": 4,
+  "roomId": 2,
+  "checkInDate": "{{checkIn}}",
+  "checkOutDate": "{{checkOut}}",
+  "guestsCount": 2,
+  "specialRequests": "Детская кроватка"
+}
+
+### Подтвердить / заселить / выселить
+POST http://localhost:8081/api/bookings/4/confirm
+
+### Добавить доп. услугу (завтрак на двоих)
+POST http://localhost:8081/api/bookings/1/extras
+Content-Type: application/json
+
+{ "extraId": 1, "quantity": 2 }
+
+### Оплата
+POST http://localhost:8081/api/bookings/1/payments
+Content-Type: application/json
+
+{ "amount": 5000, "method": "CARD" }
+
+### График уборки на сегодня
+GET http://localhost:8081/api/cleaning-tasks
+
+### Выход
+POST http://localhost:8081/api/auth/logout
+
+### ---------- Администратор (HTTP Basic) ----------
+
+### Сводка на день
+GET http://localhost:8081/api/reports/daily
+Authorization: Basic admin admin123
+
+### Загрузка отеля
+GET http://localhost:8081/api/reports/occupancy?from=2027-10-01&to=2027-10-31
+Authorization: Basic admin admin123
+
+### Сформировать график уборки на сегодня
+POST http://localhost:8081/api/cleaning-tasks/generate
+Authorization: Basic admin admin123
+
+### Нагрузка горничных
+GET http://localhost:8081/api/cleaning-tasks/workload
+Authorization: Basic admin admin123
+
+### Активные сессии
+GET http://localhost:8081/api/auth/sessions
+Authorization: Basic admin admin123
+
+### Пользователи системы
+GET http://localhost:8081/api/auth/users
+Authorization: Basic admin admin123
+
+### Изменить учётную запись горничной (enabled: false — заблокировать)
+PUT http://localhost:8081/api/auth/users/3
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{ "role": "HOUSEKEEPER", "enabled": true, "employeeId": 1 }
+
+### ---------- Горничная ----------
+
+### Мои задачи на сегодня
+GET http://localhost:8081/api/cleaning-tasks/my
+Authorization: Basic maid maid123

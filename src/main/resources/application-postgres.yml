@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:hotel}
+    username: ${DB_USER:hotel}
+    password: ${DB_PASSWORD:hotel}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      # схема создаётся/обновляется по Entity-классам
+      ddl-auto: update
+    show-sql: false

@@ -1,0 +1,18 @@
+# Запуск PostgreSQL для профиля postgres:
+#   docker compose up -d
+#   mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+services:
+  postgres:
+    image: postgres:16
+    container_name: hotel-postgres
+    environment:
+      POSTGRES_DB: hotel
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel
+    ports:
+      - "5432:5432"
+    volumes:
+      - hotel-data:/var/lib/postgresql/data
+
+volumes:
+  hotel-data:
